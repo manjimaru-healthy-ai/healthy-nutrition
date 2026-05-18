@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Healthy Nutrition | 分子栄養学パーソナル栄養管理</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4a7c59">
+<!-- iOS PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Healthy">
+<link rel="apple-touch-icon" href="icon.svg">
+<!-- iOS splash screens (iPhone 14 Pro, SE, etc.) -->
+<link rel="apple-touch-startup-image" href="icon.svg">
+<!-- Android / general -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Healthy">
+<meta name="msapplication-TileColor" content="#4a7c59">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --sage: #4a7c59;
+    --sage-light: #6aaa7d;
+    --sage-pale: #e8f5ed;
+    --sage-mid: #c5e3cd;
+    --orange: #e07b39;
+    --orange-light: #f5a96a;
+    --orange-pale: #fdf0e8;
+    --red: #e05252;
+    --red-pale: #fdeaea;
+    --yellow: #d4a017;
+    --yellow-pale: #fdf8e8;
+    --blue: #3d7ab5;
+    --blue-pale: #e8f0f9;
+    --white: #ffffff;
+    --bg: #f7f9f7;
+    --card: #ffffff;
+    --text: #1a2e1a;
+    --text-mid: #4a5e4a;
+    --text-light: #8a9e8a;
+    --border: #dce8dc;
+    --shadow: 0 2px 16px rgba(74,124,89,0.10);
+    --shadow-lg: 0 8px 40px rgba(74,124,89,0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --bottom-nav-height: 60px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ===== INSTALL BANNER ===== */
+  #install-banner {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0; right: 0;
+    background: linear-gradient(135deg, var(--sage), var(--sage-light));
+    color: white;
+    padding: 10px 16px;
+    z-index: 200;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  #install-banner.visible { display: flex; }
+  #install-banner .banner-text { flex: 1; }
+  #install-banner .btn-install {
+    background: white;
+    color: var(--sage);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  #install-banner .btn-dismiss {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    opacity: 0.8;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    left: 0; right: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(74,124,89,0.08);
+    /* iOS safe area: status bar */
+    padding-top: env(safe-area-inset-top);
+    height: calc(56px + env(safe-area-inset-top));
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-light));
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--sage);
+    letter-spacing: -0.3px;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    color: var(--text-light);
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  .header-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sage-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--sage);
+    border: 2px solid var(--sage-mid);
+  }
+
+  /* ===== BOTTOM TAB NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0; right: 0;
+    /* iOS home indicator safe area */
+    padding-bottom: env(safe-area-inset-bottom);
+    height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    z-index: 100;
+    box-shadow: 0 -2px 12px rgba(74,124,89,0.08);
+  }
+
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 6px 4px 8px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    color: var(--text-light);
+    transition: color 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+  }
+
+  .tab-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 3px;
+    background: var(--sage);
+    border-radius: 0 0 3px 3px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .tab-item.active {
+    color: var(--sage);
+  }
+
+  .tab-item.active::before {
+    opacity: 1;
+  }
+
+  .tab-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .tab-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .app-main {
+    padding: 16px 16px calc(80px + env(safe-area-inset-bottom));
+    margin-top: calc(56px + env(safe-area-inset-top));
+  }
+
+  /* When install banner is visible */
+  body.banner-open .app-main {
+    margin-top: calc(98px + env(safe-area-inset-top));
+  }
+
+  /* ===== iOS INSTALL GUIDE MODAL ===== */
+  #ios-install-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0,0,0,0.5);
+    padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+  }
+  #ios-install-modal.visible { display: flex; }
+  .ios-modal-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 20px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 -4px 40px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(40px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .ios-modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .ios-modal-sub {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+  }
+  .ios-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ios-step:last-of-type { border-bottom: none; }
+  .ios-step-num {
+    width: 28px; height: 28px;
+    background: var(--sage);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ios-step-text { font-size: 14px; color: var(--text); line-height: 1.4; }
+  .ios-step-text strong { color: var(--sage); }
+  .ios-step-icon { font-size: 22px; flex-shrink: 0; }
+  .ios-modal-close {
+    margin-top: 18px;
+    width: 100%;
+    padding: 13px;
+    background: var(--sage-pale);
+    color: var(--sage);
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  /* Arrow pointing down toward browser UI */
+  .ios-arrow-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 14px;
+  }
+
+  @media (min-width: 768px) {
+    .app-main {
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 24px 24px 80px;
+    }
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== PAGE HEADERS ===== */
+  .page-header {
+    margin-bottom: 20px;
+  }
+
+  .page-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sage-pale);
+    color: var(--sage);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+
+  .page-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    background: var(--sage-pale);
+    flex-shrink: 0;
+  }
+
+  /* ===== FORM STYLES ===== */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 400px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: 0.3px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="time"],
+  select {
+    height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 16px; /* prevents iOS zoom */
+    color: var(--text);
+    background: var(--white);
+    transition: all 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+    width: 100%;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(74,124,89,0.12);
+  }
+
+  .input-unit {
+    position: relative;
+  }
+
+  .input-unit input { padding-right: 48px; }
+
+  .unit-label {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  /* Toggle buttons */
+  .toggle-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn {
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--white);
+    color: var(--text-mid);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .toggle-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+    font-weight: 600;
+  }
+
+  /* ===== BLOOD TEST INPUTS — mobile vertical layout ===== */
+  .blood-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .blood-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+
+  .blood-row:focus-within { border-color: var(--sage-mid); background: var(--white); }
+
+  .blood-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .blood-marker-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .blood-marker-sub {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 1px;
+  }
+
+  .blood-row-ranges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .range-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .range-pill.standard { background: rgba(61,122,181,0.12); color: var(--blue); }
+  .range-pill.optimal { background: var(--sage-pale); color: var(--sage); }
+
+  .blood-input-wrap { }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-light));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(74,124,89,0.30);
+    min-height: 48px;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(74,124,89,0.20);
+  }
+
+  .btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--white);
+    color: var(--sage);
+    border: 1.5px solid var(--sage);
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 48px;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  @media (min-width: 480px) {
+    .btn-row { flex-direction: row; }
+    .btn-primary, .btn-secondary { width: auto; flex: 1; }
+  }
+
+  /* ===== RESULTS DASHBOARD ===== */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Summary bar */
+  .summary-bar {
+    background: linear-gradient(135deg, var(--sage) 0%, #2d5a40 100%);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .client-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .client-meta {
+    font-size: 12px;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-item {
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 2px;
+  }
+
+  .score-circle {
+    align-self: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-num {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .score-lbl {
+    font-size: 9px;
+    opacity: 0.75;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== BLOOD MARKER RESULTS ===== */
+  .marker-result {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .marker-result:last-child { border-bottom: none; }
+
+  .marker-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .marker-result-name {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .marker-result-value {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .marker-result-unit {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-light);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .status-optimal { background: var(--sage-pale); color: var(--sage); }
+  .status-standard { background: var(--yellow-pale); color: var(--yellow); }
+  .status-low { background: var(--red-pale); color: var(--red); }
+  .status-high { background: var(--orange-pale); color: var(--orange); }
+
+  /* Range bar */
+  .range-bar-wrap {
+    position: relative;
+    height: 10px;
+    background: var(--bg);
+    border-radius: 5px;
+    overflow: visible;
+    margin-bottom: 5px;
+  }
+
+  .range-bar-track {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 5px;
+  }
+
+  .track-standard { background: rgba(61,122,181,0.20); }
+  .track-optimal { background: rgba(74,124,89,0.30); }
+
+  .range-marker {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2.5px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-light);
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
+  /* ===== MACRO / CALORIE CARD ===== */
+  .macro-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .macro-name {
+    width: 70px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-mid);
+    flex-shrink: 0;
+  }
+
+  .macro-bar-wrap {
+    flex: 1;
+    height: 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .macro-bar {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.8s ease;
+  }
+
+  .bar-protein { background: linear-gradient(90deg, #4a7c59, #6aaa7d); }
+  .bar-fat { background: linear-gradient(90deg, #e07b39, #f5a96a); }
+  .bar-carb { background: linear-gradient(90deg, #3d7ab5, #6da0d4); }
+
+  .macro-val {
+    width: 65px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .calorie-big {
+    text-align: center;
+    padding: 14px;
+    background: var(--sage-pale);
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+  }
+
+  .calorie-big .num {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--sage);
+    line-height: 1;
+  }
+
+  .calorie-big .unit {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-top: 4px;
+  }
+
+  /* ===== DEFICIENCY CARDS ===== */
+  .deficiency-card {
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+
+  .deficiency-card.severe { border-left: 4px solid var(--red); background: var(--red-pale); }
+  .deficiency-card.moderate { border-left: 4px solid var(--orange); background: var(--orange-pale); }
+  .deficiency-card.mild { border-left: 4px solid var(--yellow); background: var(--yellow-pale); }
+
+  .deficiency-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .deficiency-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .deficiency-level {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .level-severe { background: var(--red); color: white; }
+  .level-moderate { background: var(--orange); color: white; }
+  .level-mild { background: var(--yellow); color: white; }
+
+  .deficiency-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .deficiency-section-title {
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .food-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .food-tag {
+    background: rgba(74,124,89,0.12);
+    color: var(--sage);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .supplement-tag {
+    background: rgba(224,123,57,0.12);
+    color: var(--orange);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  /* ===== MEAL PLAN — horizontal scroll on mobile ===== */
+  .meal-plan-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+  }
+
+  .meal-plan-scroll::-webkit-scrollbar { height: 4px; }
+  .meal-plan-scroll::-webkit-scrollbar-thumb { background: var(--sage-mid); border-radius: 2px; }
+
+  .meal-card {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    min-width: 240px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 600px) {
+    .meal-plan-scroll { flex-wrap: wrap; overflow-x: visible; }
+    .meal-card { min-width: 0; flex: 1 1 calc(50% - 6px); }
+  }
+
+  .meal-header {
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .meal-breakfast .meal-header { background: #fff3e0; color: #e65100; }
+  .meal-lunch .meal-header { background: var(--sage-pale); color: var(--sage); }
+  .meal-dinner .meal-header { background: var(--blue-pale); color: var(--blue); }
+  .meal-snack .meal-header { background: #f3e5f5; color: #7b1fa2; }
+
+  .meal-body {
+    padding: 12px 14px;
+    background: var(--white);
+  }
+
+  .meal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--bg);
+    font-size: 12px;
+  }
+
+  .meal-item:last-child { border-bottom: none; }
+  .meal-food { font-weight: 500; }
+  .meal-portion { color: var(--text-light); font-size: 11px; }
+
+  .meal-nutrients {
+    margin-top: 8px;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .nutrient-chip {
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  /* ===== CHART CONTAINER ===== */
+  .chart-container {
+    position: relative;
+    height: 220px;
+  }
+
+  /* ===== PROJECTION TABLE — scrollable ===== */
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .projection-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 420px;
+  }
+
+  .projection-table th {
+    padding: 9px 12px;
+    background: var(--sage-pale);
+    color: var(--sage);
+    font-weight: 700;
+    font-size: 10px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .projection-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .projection-table tr:last-child td { border-bottom: none; }
+
+  .trend-arrow { font-size: 13px; }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    background: var(--blue-pale);
+    border: 1px solid rgba(61,122,181,0.25);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 12px;
+    color: var(--blue);
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+
+  .info-box strong { font-weight: 700; }
+
+  /* ===== MINI STAT ===== */
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mini-stat {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    text-align: center;
+  }
+
+  .mini-stat-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--sage);
+  }
+
+  .mini-stat-label {
+    font-size: 10px;
+    color: var(--text-light);
+    margin-top: 2px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 12px;
+    color: var(--text-light);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ===== HIGHLIGHT ===== */
+  .highlight-green { color: var(--sage); font-weight: 700; }
+  .highlight-red { color: var(--red); font-weight: 700; }
+  .highlight-orange { color: var(--orange); font-weight: 700; }
+
+  /* ===== TOAST ===== */
+  #toast {
+    position: fixed;
+    bottom: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1a2e1a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  #toast.success { background: var(--sage); }
+  #toast.error { background: var(--red); }
+
+  /* ===== NOTIFICATION PAGE ===== */
+  .notif-permission-box {
+    border-radius: var(--radius);
+    border: 2px dashed var(--sage-mid);
+    padding: 20px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    background: var(--sage-pale);
+  }
+
+  .notif-permission-box .permission-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+
+  .notif-permission-box h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .notif-permission-box p {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .permission-granted {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sage);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Toggle switch */
+  .notif-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notif-row:last-child { border-bottom: none; }
+
+  .notif-info { flex: 1; }
+
+  .notif-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .notif-time-wrap {
+    margin-top: 6px;
+    display: none;
+  }
+
+  .notif-time-wrap.visible { display: flex; align-items: center; gap: 8px; }
+
+  .notif-time-wrap label {
+    font-size: 11px;
+    color: var(--text-light);
+    white-space: nowrap;
+  }
+
+  .notif-time-wrap input[type="time"] {
+    height: 36px;
+    font-size: 14px;
+    width: auto;
+    max-width: 130px;
+  }
+
+  /* iOS-style switch */
+  .switch {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: var(--border);
+    border-radius: 28px;
+    transition: background 0.25s;
+  }
+
+  .slider::before {
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.25s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+
+  .switch input:checked + .slider { background: var(--sage); }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  /* Schedule preview */
+  .schedule-preview {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-top: 4px;
+  }
+
+  .schedule-preview-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-mid);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .schedule-item:last-child { border-bottom: none; }
+
+  .schedule-time {
+    font-weight: 700;
+    color: var(--sage);
+    width: 46px;
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  .schedule-desc { color: var(--text-mid); flex: 1; }
+
+  /* ===== SCROLL BAR ===== */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--sage-mid); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ===== ANDROID INSTALL BANNER ===== -->
+<div id="install-banner">
+  <span class="banner-text">📱 ホーム画面に追加してアプリとして使えます</span>
+  <button class="btn-install" id="install-btn">インストール</button>
+  <button class="btn-dismiss" id="dismiss-banner">✕</button>
+</div>
+
+<!-- ===== iOS INSTALL GUIDE MODAL ===== -->
+<div id="ios-install-modal">
+  <div class="ios-modal-card">
+    <div class="ios-modal-title">📱 アプリとしてインストール</div>
+    <div class="ios-modal-sub">ホーム画面に追加すると、アプリと同じように使えます（無料）</div>
+    <div class="ios-step">
+      <div class="ios-step-num">1</div>
+      <div class="ios-step-icon">⬆️</div>
+      <div class="ios-step-text">画面下の <strong>「共有」ボタン</strong>（四角から矢印が出るアイコン）をタップ</div>
+    </div>
+    <div class="ios-step">
+      <div class="ios-step-num">2</div>
+      <div class="ios-step-icon">➕</div>
+      <div class="ios-step-text"><strong>「ホーム画面に追加」</strong>をタップ</div>
+    </div>
+    <div class="ios-step">
+      <div class="ios-step-num">3</div>
+      <div class="ios-step-icon">✅</div>
+      <div class="ios-step-text">右上の <strong>「追加」</strong>をタップして完了！</div>
+    </div>
+    <div class="ios-arrow-hint">※ Safari でのみ利用可能です</div>
+    <button class="ios-modal-close" id="ios-modal-close">閉じる</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🌿</div>
+      <div>
+        <div class="brand-name">Healthy</div>
+        <div class="brand-sub">Nutrition</div>
+      </div>
+    </div>
+    <button class="header-avatar" id="header-install-btn" title="アプリをインストール" style="border:none;cursor:pointer;background:var(--sage-pale);">📲</button>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="app-main">
+
+  <!-- ===================================================== -->
+  <!-- PAGE 1: PROFILE -->
+  <!-- ===================================================== -->
+  <section class="page active" id="page-1">
+    <div class="page-header">
+      <div class="page-badge">📋 Step 1</div>
+      <h1 class="page-title">パーソナルプロフィール</h1>
+      <p class="page-desc">基本情報を入力して、あなた専用の栄養プランを作成しましょう</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">👤</div>
+        基本情報
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>お名前</label>
+          <input type="text" id="p-name" placeholder="田中 花子" value="田中 花子">
+        </div>
+        <div class="form-group">
+          <label>年齢</label>
+          <div class="input-unit">
+            <input type="number" id="p-age" placeholder="35" value="35" min="15" max="90">
+            <span class="unit-label">歳</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>性別</label>
+          <div class="toggle-group" id="gender-group">
+            <button class="toggle-btn active" onclick="setToggle('gender-group', this, 'gender', 'female')">女性</button>
+            <button class="toggle-btn" onclick="setToggle('gender-group', this, 'gender', 'male')">男性</button>
+          </div>
+          <input type="hidden" id="gender" value="female">
+        </div>
+        <div class="form-group">
+          <label>身長</label>
+          <div class="input-unit">
+            <input type="number" id="p-height" placeholder="160" value="160" min="100" max="250" step="0.1">
+            <span class="unit-label">cm</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>現在の体重</label>
+          <div class="input-unit">
+            <input type="number" id="p-weight" placeholder="65" value="65" min="30" max="300" step="0.1">
+            <span class="unit-label">kg</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>目標体重</label>
+          <div class="input-unit">
+            <input type="number" id="p-target" placeholder="55" value="55" min="30" max="300" step="0.1">
+            <span class="unit-label">kg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">⚡</div>
+        活動レベル
+      </div>
+      <div class="toggle-group" id="activity-group" style="gap:8px;">
+        <button class="toggle-btn" onclick="setToggle('activity-group', this, 'activity', '1.2')">ほぼ座り仕事</button>
+        <button class="toggle-btn" onclick="setToggle('activity-group', this, 'activity', '1.375')">軽い運動</button>
+        <button class="toggle-btn active" onclick="setToggle('activity-group', this, 'activity', '1.55')">中程度の運動</button>
+        <button class="toggle-btn" onclick="setToggle('activity-group', this, 'activity', '1.725')">積極的な運動</button>
+        <button class="toggle-btn" onclick="setToggle('activity-group', this, 'activity', '1.9')">非常に活発</button>
+      </div>
+      <input type="hidden" id="activity" value="1.55">
+      <div class="info-box" style="margin-top:12px;">
+        <strong>中程度の運動：</strong>週3〜5日の運動や活発な日常活動がある方
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">🎯</div>
+        健康目標
+      </div>
+      <div class="toggle-group" id="goal-group">
+        <button class="toggle-btn active" onclick="setToggle('goal-group', this, 'goal', 'loss')">体重減少</button>
+        <button class="toggle-btn" onclick="setToggle('goal-group', this, 'goal', 'muscle')">筋肉増量</button>
+        <button class="toggle-btn" onclick="setToggle('goal-group', this, 'goal', 'maintain')">健康維持</button>
+      </div>
+      <input type="hidden" id="goal" value="loss">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goToPage(2)">
+        次へ：血液検査データ入力 →
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- PAGE 2: BLOOD TEST -->
+  <!-- ===================================================== -->
+  <section class="page" id="page-2">
+    <div class="page-header">
+      <div class="page-badge">🧪 Step 2</div>
+      <h1 class="page-title">血液検査データ入力</h1>
+      <p class="page-desc">最新の血液検査結果を入力してください。分子栄養学の最適値と比較分析します</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">📊</div>
+        参照値について
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px;">
+          <span style="display:inline-block; width:12px; height:12px; background:rgba(61,122,181,0.3); border-radius:2px; flex-shrink:0;"></span>
+          <span><strong style="color:var(--blue)">標準値</strong>：医療機関の基準値（疾患スクリーニング目的）</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px;">
+          <span style="display:inline-block; width:12px; height:12px; background:rgba(74,124,89,0.3); border-radius:2px; flex-shrink:0;"></span>
+          <span><strong style="color:var(--sage)">分子栄養学最適値</strong>：最適な細胞機能のための理想的な値</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">🩸</div>
+        ミネラル・ビタミン類
+      </div>
+      <div class="blood-grid" id="blood-grid-1"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">🔬</div>
+        タンパク・代謝マーカー
+      </div>
+      <div class="blood-grid" id="blood-grid-2"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">🍬</div>
+        血糖・脂質マーカー
+      </div>
+      <div class="blood-grid" id="blood-grid-3"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goToPage(1)">← 戻る</button>
+      <button class="btn-primary" onclick="generateResults()">
+        分析結果を見る ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- PAGE 3: RESULTS -->
+  <!-- ===================================================== -->
+  <section class="page" id="page-3">
+    <div class="page-header">
+      <div class="page-badge">✨ Step 3</div>
+      <h1 class="page-title">パーソナル栄養分析レポート</h1>
+      <p class="page-desc">分子栄養学に基づく個別最適化された栄養プランです</p>
+    </div>
+
+    <div class="summary-bar" id="summary-bar"></div>
+
+    <div class="results-grid">
+      <div class="card">
+        <div class="card-title">
+          <div class="card-title-icon">🩸</div>
+          血液検査マーカー分析
+          <span style="margin-left:auto; font-size:10px; font-weight:400; color:var(--text-light);">分子栄養学最適値との比較</span>
+        </div>
+        <div id="blood-results"></div>
+      </div>
+
+      <div class="card" id="calorie-card"></div>
+      <div class="card" id="deficiency-card"></div>
+      <div class="card" id="meal-plan-card"></div>
+      <div class="card" id="projection-card"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goToPage(2)">← 血液検査に戻る</button>
+      <button class="btn-primary" onclick="window.print()">🖨️ レポートを印刷</button>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- PAGE 4: NOTIFICATION SETTINGS -->
+  <!-- ===================================================== -->
+  <section class="page" id="page-4">
+    <div class="page-header">
+      <div class="page-badge">🔔 通知</div>
+      <h1 class="page-title">通知設定</h1>
+      <p class="page-desc">食事・サプリ・水分補給のリマインダーを設定しましょう</p>
+    </div>
+
+    <!-- Permission box -->
+    <div class="notif-permission-box" id="permission-box">
+      <div class="permission-icon">🔔</div>
+      <h3>通知を有効にする</h3>
+      <p>食事やサプリメントのリマインダーを受け取るために<br>通知の許可が必要です</p>
+      <button class="btn-primary" id="request-permission-btn" onclick="requestNotificationPermission()" style="max-width:240px; margin:0 auto;">
+        通知を有効にする
+      </button>
+    </div>
+
+    <!-- Notification toggles -->
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">⏰</div>
+        リマインダー設定
+      </div>
+      <div id="notif-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Save button -->
+    <button class="btn-primary" onclick="saveNotificationSettings()" style="margin-bottom:16px;">
+      保存して通知をスケジュール 💾
+    </button>
+
+    <!-- Preview -->
+    <div class="card">
+      <div class="card-title">
+        <div class="card-title-icon">📅</div>
+        今日の通知スケジュール
+      </div>
+      <div id="schedule-preview-content">
+        <p style="color:var(--text-light); font-size:13px; text-align:center; padding:16px 0;">保存ボタンを押すとスケジュールが表示されます</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== BOTTOM TAB BAR ===== -->
+<nav class="bottom-nav">
+  <button class="tab-item active" id="tab-1" onclick="goToPage(1)">
+    <span class="tab-icon">👤</span>
+    <span class="tab-label">プロフィール</span>
+  </button>
+  <button class="tab-item" id="tab-2" onclick="goToPage(2)">
+    <span class="tab-icon">🩸</span>
+    <span class="tab-label">血液検査</span>
+  </button>
+  <button class="tab-item" id="tab-3" onclick="goToPage(3)">
+    <span class="tab-icon">📊</span>
+    <span class="tab-label">結果</span>
+  </button>
+  <button class="tab-item" id="tab-4" onclick="goToPage(4)">
+    <span class="tab-icon">🔔</span>
+    <span class="tab-label">通知設定</span>
+  </button>
+</nav>
+
+<script>
+// =====================================================
+// DATA DEFINITIONS
+// =====================================================
+
+const BLOOD_MARKERS = [
+  {
+    id: 'ferritin', name: 'フェリチン', nameEn: 'Ferritin', unit: 'ng/mL', group: 1,
+    standard: { min: 12, max: 150 }, optimal: { min: 80, max: 150 },
+    sampleValue: 28, genderSpecific: false,
+    nutrients: ['鉄（ヘム鉄）', 'ビタミンC', 'ビタミンB12', '葉酸'],
+    foods: ['レバー', '赤身肉', '牡蠣', 'ほうれん草'],
+    supplement: 'ヘム鉄サプリ 10〜15mg/日',
+    intakeNote: '鉄 10〜15mg/日 + ビタミンC 同時摂取'
+  },
+  {
+    id: 'zinc', name: '血清亜鉛', nameEn: 'Zinc', unit: 'μg/dL', group: 1,
+    standard: { min: 60, max: 130 }, optimal: { min: 100, max: 130 },
+    sampleValue: 72, genderSpecific: false,
+    nutrients: ['亜鉛', 'タンパク質'],
+    foods: ['牡蠣', '牛肉', 'カボチャの種', 'チーズ'],
+    supplement: '亜鉛 15〜30mg/日（空腹時避ける）',
+    intakeNote: '亜鉛 15〜30mg/日'
+  },
+  {
+    id: 'vitD', name: 'ビタミンD', nameEn: '25-OH Vitamin D', unit: 'ng/mL', group: 1,
+    standard: { min: 20, max: 60 }, optimal: { min: 50, max: 80 },
+    sampleValue: 22, genderSpecific: false,
+    nutrients: ['ビタミンD3'],
+    foods: ['鮭', 'サバ', '卵黄', 'きのこ類（日光照射）'],
+    supplement: 'ビタミンD3 2000〜4000IU/日',
+    intakeNote: 'ビタミンD3 2000〜4000IU/日 + ビタミンK2'
+  },
+  {
+    id: 'b12', name: 'ビタミンB12', nameEn: 'Vitamin B12', unit: 'pg/mL', group: 1,
+    standard: { min: 180, max: 914 }, optimal: { min: 500, max: 914 },
+    sampleValue: 250, genderSpecific: false,
+    nutrients: ['ビタミンB12'],
+    foods: ['レバー', '貝類', '卵', 'チーズ'],
+    supplement: 'メチルコバラミン 1000〜5000μg/日',
+    intakeNote: 'B12 500〜1000μg/日（舌下タイプ推奨）'
+  },
+  {
+    id: 'folate', name: '葉酸', nameEn: 'Folate', unit: 'ng/mL', group: 1,
+    standard: { min: 3.6, max: 12.9 }, optimal: { min: 8, max: 20 },
+    sampleValue: 6.2, genderSpecific: false,
+    nutrients: ['葉酸（メチル葉酸）'],
+    foods: ['枝豆', 'アスパラ', 'ブロッコリー', 'レバー'],
+    supplement: 'メチルフォレート 400〜800μg/日',
+    intakeNote: '活性型葉酸（メチルフォレート）推奨'
+  },
+  {
+    id: 'hemoglobin', name: 'ヘモグロビン', nameEn: 'Hemoglobin', unit: 'g/dL', group: 2,
+    standardMale: { min: 13.5, max: 17.5 }, standardFemale: { min: 11.5, max: 15.5 },
+    optimalMale: { min: 15, max: 17.5 }, optimalFemale: { min: 13, max: 15.5 },
+    sampleValue: 12.8, genderSpecific: true,
+    nutrients: ['鉄', 'タンパク質', 'ビタミンB12', '葉酸'],
+    foods: ['赤身肉', 'レバー', '魚介類', '大豆製品'],
+    supplement: 'ヘム鉄 10mg/日',
+    intakeNote: '鉄・B12・葉酸の複合補充'
+  },
+  {
+    id: 'totalProtein', name: '総タンパク', nameEn: 'Total Protein', unit: 'g/dL', group: 2,
+    standard: { min: 6.5, max: 8.2 }, optimal: { min: 7.5, max: 8.2 },
+    sampleValue: 7.1, genderSpecific: false,
+    nutrients: ['タンパク質'],
+    foods: ['鶏胸肉', '魚', '卵', '豆腐'],
+    supplement: '高品質ホエイプロテイン',
+    intakeNote: 'タンパク質 体重×1.5〜2.0g/日'
+  },
+  {
+    id: 'albumin', name: 'アルブミン', nameEn: 'Albumin', unit: 'g/dL', group: 2,
+    standard: { min: 3.8, max: 5.2 }, optimal: { min: 4.5, max: 5.2 },
+    sampleValue: 4.1, genderSpecific: false,
+    nutrients: ['タンパク質', 'ビタミンB6', '亜鉛'],
+    foods: ['卵白', '鶏胸肉', '白身魚', '納豆'],
+    supplement: 'BCAA・EAA サプリメント',
+    intakeNote: '良質なタンパク質 体重×1.6〜2.0g/日'
+  },
+  {
+    id: 'bun', name: 'BUN（尿素窒素）', nameEn: 'BUN', unit: 'mg/dL', group: 2,
+    standard: { min: 8, max: 20 }, optimal: { min: 15, max: 20 },
+    sampleValue: 12, genderSpecific: false,
+    nutrients: ['タンパク質'],
+    foods: ['肉類', '魚介類', '卵', '乳製品'],
+    supplement: 'プロテインサプリメント',
+    intakeNote: 'タンパク質摂取量を段階的に増加'
+  },
+  {
+    id: 'glucose', name: '空腹時血糖', nameEn: 'Fasting Glucose', unit: 'mg/dL', group: 3,
+    standard: { min: 70, max: 99 }, optimal: { min: 80, max: 90 },
+    sampleValue: 95, genderSpecific: false,
+    nutrients: ['クロム', 'マグネシウム', '食物繊維'],
+    foods: ['野菜', '全粒穀物', 'ナッツ', '豆類'],
+    supplement: 'クロム 200μg/日',
+    intakeNote: '食物繊維 25g/日以上、GI値低い食事'
+  },
+  {
+    id: 'hba1c', name: 'HbA1c', nameEn: 'HbA1c', unit: '%', group: 3,
+    standard: { min: 4.6, max: 6.2 }, optimal: { min: 4.6, max: 5.5 },
+    sampleValue: 5.8, genderSpecific: false,
+    nutrients: ['クロム', 'マグネシウム', 'α-リポ酸'],
+    foods: ['シナモン入り食品', '緑葉野菜', 'ナッツ類'],
+    supplement: 'マグネシウム 300mg/日',
+    intakeNote: '低GI食、間欠的断食も考慮'
+  },
+  {
+    id: 'tg', name: '中性脂肪', nameEn: 'Triglycerides', unit: 'mg/dL', group: 3,
+    standard: { min: 0, max: 150 }, optimal: { min: 0, max: 100 },
+    sampleValue: 88, genderSpecific: false, higherIsBad: true,
+    nutrients: ['オメガ3脂肪酸', 'ナイアシン'],
+    foods: ['青魚（サバ・イワシ）', 'チアシード', '亜麻仁'],
+    supplement: 'EPA/DHA 2〜4g/日',
+    intakeNote: '精製糖質・アルコールを制限'
+  },
+  {
+    id: 'hdl', name: 'HDLコレステロール', nameEn: 'HDL Cholesterol', unit: 'mg/dL', group: 3,
+    standard: { min: 40, max: 999 }, optimal: { min: 60, max: 999 },
+    sampleValue: 52, genderSpecific: false, higherIsBetter: true,
+    nutrients: ['オメガ3', 'ナイアシン（B3）', '運動'],
+    foods: ['オリーブオイル', 'アボカド', 'ナッツ', '青魚'],
+    supplement: 'ナイアシン（フラッシュフリー）',
+    intakeNote: '有酸素運動 週150分 + 良質な脂質'
+  }
+];
+
+// =====================================================
+// NOTIFICATION CONFIG
+// =====================================================
+const NOTIF_CONFIG = [
+  {
+    id: 'breakfast',
+    label: '朝の食事リマインダー',
+    sublabel: 'タンパク質を意識して',
+    icon: '🌅',
+    defaultTime: '07:30',
+    hasTime: true,
+    title: '🌅 朝食の時間です！',
+    body: '今日はタンパク質（卵・鶏肉）を意識してください。フェリチン改善中📈'
+  },
+  {
+    id: 'lunch',
+    label: '昼の食事リマインダー',
+    sublabel: '亜鉛・鉄を意識して',
+    icon: '☀️',
+    defaultTime: '12:00',
+    hasTime: true,
+    title: '☀️ 昼食の時間です！',
+    body: '亜鉛豊富な牡蠣・牛肉を取り入れましょう'
+  },
+  {
+    id: 'dinner',
+    label: '夕の食事リマインダー',
+    sublabel: 'ビタミンD・良質脂質を意識して',
+    icon: '🌙',
+    defaultTime: '19:00',
+    hasTime: true,
+    title: '🌙 夕食の時間です！',
+    body: 'ビタミンD補充のため鮭・きのこを食べましょう'
+  },
+  {
+    id: 'water',
+    label: '水分補給リマインダー',
+    sublabel: '2時間ごと・目標2L/日',
+    icon: '💧',
+    defaultTime: null,
+    hasTime: false,
+    title: '💧 水分補給の時間！',
+    body: '目標2L/日。電解質も意識して'
+  },
+  {
+    id: 'supplement',
+    label: 'サプリメント摂取リマインダー',
+    sublabel: '鉄・亜鉛・ビタミンD・B12',
+    icon: '💊',
+    defaultTime: '08:00',
+    hasTime: true,
+    title: '💊 サプリメントの時間！',
+    body: '本日の処方：鉄・亜鉛・ビタミンD・B12'
+  },
+  {
+    id: 'weekly',
+    label: '週次レポート',
+    sublabel: '毎週月曜に振り返り',
+    icon: '📊',
+    defaultTime: '09:00',
+    hasTime: true,
+    title: '📊 週次栄養レポート',
+    body: '今週の栄養状態を確認しましょう！'
+  }
+];
+
+// =====================================================
+// STATE
+// =====================================================
+let currentPage = 1;
+let deferredInstallPrompt = null;
+let scheduledNotifIds = [];
+
+// =====================================================
+// PAGE NAVIGATION
+// =====================================================
+function goToPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + num).classList.add('active');
+
+  for (let i = 1; i <= 4; i++) {
+    const tab = document.getElementById('tab-' + i);
+    if (tab) tab.classList.toggle('active', i === num);
+  }
+
+  currentPage = num;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Re-render notification page state when visited
+  if (num === 4) renderNotifPermissionState();
+}
+
+// =====================================================
+// TOGGLE BUTTONS
+// =====================================================
+function setToggle(groupId, btn, inputId, value) {
+  document.querySelectorAll('#' + groupId + ' .toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(inputId).value = value;
+
+  if (inputId === 'activity') {
+    const descriptions = {
+      '1.2': '<strong>ほぼ座り仕事：</strong>デスクワーク中心で運動をほとんどしない方',
+      '1.375': '<strong>軽い運動：</strong>週1〜3日の軽い運動や活動がある方',
+      '1.55': '<strong>中程度の運動：</strong>週3〜5日の運動や活発な日常活動がある方',
+      '1.725': '<strong>積極的な運動：</strong>週6〜7日のハードなトレーニングがある方',
+      '1.9': '<strong>非常に活発：</strong>毎日激しい運動、または肉体労働の方'
+    };
+    const infoBox = btn.closest('.card').querySelector('.info-box');
+    if (infoBox) infoBox.innerHTML = descriptions[value] || '';
+  }
+}
+
+// =====================================================
+// BUILD BLOOD TEST FORM (mobile: vertical layout)
+// =====================================================
+function buildBloodForms() {
+  const grids = { 1: 'blood-grid-1', 2: 'blood-grid-2', 3: 'blood-grid-3' };
+  [1, 2, 3].forEach(g => {
+    const container = document.getElementById(grids[g]);
+    container.innerHTML = '';
+    BLOOD_MARKERS.filter(m => m.group === g).forEach(marker => {
+      container.appendChild(createBloodRow(marker));
+    });
+  });
+}
+
+function createBloodRow(marker) {
+  const row = document.createElement('div');
+  row.className = 'blood-row';
+
+  let stdText, optText;
+  if (marker.genderSpecific) {
+    stdText = `男: ${marker.standardMale.min}〜${marker.standardMale.max} / 女: ${marker.standardFemale.min}〜${marker.standardFemale.max}`;
+    optText = `男: ${marker.optimalMale.min}〜${marker.optimalMale.max} / 女: ${marker.optimalFemale.min}〜${marker.optimalFemale.max}`;
+  } else if (marker.higherIsBetter) {
+    stdText = `>${marker.standard.min}`;
+    optText = `>${marker.optimal.min}`;
+  } else if (marker.higherIsBad) {
+    stdText = `<${marker.standard.max}`;
+    optText = `<${marker.optimal.max}`;
+  } else {
+    stdText = `${marker.standard.min}〜${marker.standard.max}`;
+    optText = `${marker.optimal.min}〜${marker.optimal.max}`;
+  }
+
+  row.innerHTML = `
+    <div class="blood-row-top">
+      <div>
+        <div class="blood-marker-name">${marker.name}</div>
+        <div class="blood-marker-sub">${marker.nameEn}</div>
+      </div>
+      <div class="blood-input-wrap" style="min-width:120px;">
+        <div class="input-unit">
+          <input type="number" id="blood-${marker.id}" value="${marker.sampleValue}"
+                 step="0.1" placeholder="値を入力" style="font-weight:700; font-size:16px;">
+          <span class="unit-label">${marker.unit}</span>
+        </div>
+      </div>
+    </div>
+    <div class="blood-row-ranges">
+      <span class="range-pill standard">標準: ${stdText} ${marker.unit}</span>
+      <span class="range-pill optimal">最適: ${optText} ${marker.unit}</span>
+    </div>
+  `;
+  return row;
+}
+
+// =====================================================
+// CALCULATIONS
+// =====================================================
+function getProfileData() {
+  return {
+    name: document.getElementById('p-name').value || '患者様',
+    age: parseFloat(document.getElementById('p-age').value) || 35,
+    gender: document.getElementById('gender').value,
+    height: parseFloat(document.getElementById('p-height').value) || 160,
+    weight: parseFloat(document.getElementById('p-weight').value) || 65,
+    target: parseFloat(document.getElementById('p-target').value) || 55,
+    activity: parseFloat(document.getElementById('activity').value) || 1.55,
+    goal: document.getElementById('goal').value
+  };
+}
+
+function getBloodData() {
+  const data = {};
+  BLOOD_MARKERS.forEach(m => {
+    const el = document.getElementById('blood-' + m.id);
+    data[m.id] = el ? parseFloat(el.value) : m.sampleValue;
+  });
+  return data;
+}
+
+function calcBMR(p) {
+  if (p.gender === 'male') return 10 * p.weight + 6.25 * p.height - 5 * p.age + 5;
+  return 10 * p.weight + 6.25 * p.height - 5 * p.age - 161;
+}
+
+function calcTDEE(p) { return calcBMR(p) * p.activity; }
+
+function calcTargetCalories(p) {
+  const tdee = calcTDEE(p);
+  if (p.goal === 'loss') {
+    const deficit = Math.min((p.weight - p.target) > 10 ? 600 : 400, 700);
+    return Math.max(Math.round(tdee - deficit), 1200);
+  }
+  if (p.goal === 'muscle') return Math.round(tdee + 300);
+  return Math.round(tdee);
+}
+
+function calcMacros(p, targetCals, bloodData) {
+  let proteinMultiplier = 1.5;
+  if (bloodData.albumin < 4.5) proteinMultiplier = 1.8;
+  if (bloodData.bun < 15) proteinMultiplier = Math.max(proteinMultiplier, 1.9);
+  if (p.goal === 'muscle') proteinMultiplier = Math.max(proteinMultiplier, 2.0);
+  if (p.goal === 'loss') proteinMultiplier = Math.max(proteinMultiplier, 1.6);
+
+  const protein = Math.round(p.weight * proteinMultiplier);
+  const fat = Math.round(targetCals * 0.28 / 9);
+  const carbCals = targetCals - protein * 4 - fat * 9;
+  const carbs = Math.max(Math.round(carbCals / 4), 50);
+  return { protein, fat, carbs };
+}
+
+function getMarkerStatus(marker, value, gender) {
+  let std, opt;
+  if (marker.genderSpecific) {
+    std = gender === 'male' ? marker.standardMale : marker.standardFemale;
+    opt = gender === 'male' ? marker.optimalMale : marker.optimalFemale;
+  } else {
+    std = marker.standard;
+    opt = marker.optimal;
+  }
+
+  if (marker.higherIsBetter) {
+    if (value >= opt.min) return 'optimal';
+    if (value >= std.min) return 'standard';
+    return 'low';
+  }
+  if (marker.higherIsBad) {
+    if (value <= opt.max) return 'optimal';
+    if (value <= std.max) return 'standard';
+    return 'high';
+  }
+  if (value >= opt.min && value <= opt.max) return 'optimal';
+  if (value >= std.min && value <= std.max) return 'standard';
+  if (value < std.min) return 'low';
+  return 'high';
+}
+
+function getDeficiencies(bloodData, gender) {
+  const deficiencies = [];
+  BLOOD_MARKERS.forEach(marker => {
+    const value = bloodData[marker.id];
+    if (value == null) return;
+    const status = getMarkerStatus(marker, value, gender);
+    if (status === 'low' || status === 'standard') {
+      let std;
+      if (marker.genderSpecific) {
+        std = gender === 'male' ? marker.standardMale : marker.standardFemale;
+      } else {
+        std = marker.standard;
+      }
+      let level;
+      if (status === 'low') {
+        const gap = (std.min - value) / (std.max - std.min);
+        level = gap > 0.3 ? 'severe' : 'moderate';
+      } else {
+        level = 'mild';
+      }
+      deficiencies.push({ marker, value, status, level });
+    }
+  });
+  const order = { severe: 0, moderate: 1, mild: 2 };
+  return deficiencies.sort((a, b) => order[a.level] - order[b.level]);
+}
+
+// =====================================================
+// GENERATE RESULTS
+// =====================================================
+function generateResults() {
+  const profile = getProfileData();
+  const bloodData = getBloodData();
+  const bmr = Math.round(calcBMR(profile));
+  const tdee = Math.round(calcTDEE(profile));
+  const targetCals = calcTargetCalories(profile);
+  const macros = calcMacros(profile, targetCals, bloodData);
+  const deficiencies = getDeficiencies(bloodData, profile.gender);
+
+  let score = 100;
+  deficiencies.forEach(d => {
+    if (d.level === 'severe') score -= 15;
+    else if (d.level === 'moderate') score -= 8;
+    else score -= 4;
+  });
+  score = Math.max(score, 20);
+
+  buildSummaryBar(profile, bmr, tdee, targetCals, score);
+  buildBloodResults(bloodData, profile.gender);
+  buildCalorieCard(bmr, tdee, targetCals, macros, profile);
+  buildDeficiencyCard(deficiencies);
+  buildMealPlan(profile, macros, deficiencies);
+  buildProjectionCard(bloodData, deficiencies);
+
+  goToPage(3);
+
+  setTimeout(() => { drawProjectionChart(bloodData, deficiencies); }, 300);
+}
+
+// =====================================================
+// SUMMARY BAR
+// =====================================================
+function buildSummaryBar(p, bmr, tdee, targetCals, score) {
+  const bmi = (p.weight / (p.height / 100) ** 2).toFixed(1);
+  const weightDiff = (p.weight - p.target).toFixed(1);
+  const genderLabel = p.gender === 'female' ? '女性' : '男性';
+  const goalLabels = { loss: '体重減少', muscle: '筋肉増量', maintain: '健康維持' };
+
+  document.getElementById('summary-bar').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div class="client-info">
+        <div class="client-name">${p.name} 様</div>
+        <div class="client-meta">${p.age}歳・${genderLabel}・${p.height}cm・${p.weight}kg<br>目標 ${p.target}kg（-${weightDiff}kg）｜${goalLabels[p.goal]}</div>
+      </div>
+      <div class="score-circle">
+        <div class="score-num">${score}</div>
+        <div class="score-lbl">スコア</div>
+      </div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-item">
+        <div class="stat-value">${bmr}</div>
+        <div class="stat-label">基礎代謝 kcal</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">${tdee}</div>
+        <div class="stat-label">TDEE kcal</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">${targetCals}</div>
+        <div class="stat-label">目標カロリー</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">${bmi}</div>
+        <div class="stat-label">現在のBMI</div>
+      </div>
+    </div>
+  `;
+}
+
+// =====================================================
+// BLOOD RESULTS
+// =====================================================
+function buildBloodResults(bloodData, gender) {
+  const container = document.getElementById('blood-results');
+  const statusConfig = {
+    optimal: { label: '分子栄養学最適値 ✓', cls: 'status-optimal', color: '#4a7c59' },
+    standard: { label: '標準範囲内（最適化余地あり）', cls: 'status-standard', color: '#d4a017' },
+    low: { label: '要改善（低値）', cls: 'status-low', color: '#e05252' },
+    high: { label: '要改善（高値）', cls: 'status-high', color: '#e07b39' }
+  };
+
+  const groups = [
+    { title: '🌿 ミネラル・ビタミン', ids: ['ferritin', 'zinc', 'vitD', 'b12', 'folate'] },
+    { title: '💪 タンパク・代謝', ids: ['hemoglobin', 'totalProtein', 'albumin', 'bun'] },
+    { title: '🍬 血糖・脂質', ids: ['glucose', 'hba1c', 'tg', 'hdl'] }
+  ];
+
+  let html = '';
+  groups.forEach(group => {
+    html += `<div class="section-divider">${group.title}</div>`;
+    group.ids.forEach(id => {
+      const marker = BLOOD_MARKERS.find(m => m.id === id);
+      if (!marker) return;
+      const value = bloodData[id];
+      const status = getMarkerStatus(marker, value, gender);
+      const cfg = statusConfig[status];
+
+      let std, opt;
+      if (marker.genderSpecific) {
+        std = gender === 'male' ? marker.standardMale : marker.standardFemale;
+        opt = gender === 'male' ? marker.optimalMale : marker.optimalFemale;
+      } else {
+        std = marker.standard;
+        opt = marker.optimal;
+      }
+
+      let barMin, barMax;
+      if (marker.higherIsBetter || marker.higherIsBad) {
+        const pivot = marker.higherIsBetter ? std.min : std.max;
+        barMin = Math.min(value * 0.5, pivot * 0.5);
+        barMax = Math.max(value * 1.5, pivot * 1.5);
+      } else {
+        barMin = Math.min(std.min * 0.6, value * 0.7);
+        barMax = Math.max(std.max * 1.3, value * 1.3);
+      }
+      const range = barMax - barMin;
+      const toPercent = v => Math.min(100, Math.max(0, ((v - barMin) / range) * 100));
+
+      let stdLeft, stdWidth, optLeft, optWidth;
+      if (marker.higherIsBetter) {
+        stdLeft = toPercent(std.min); stdWidth = 100 - stdLeft;
+        optLeft = toPercent(opt.min); optWidth = 100 - optLeft;
+      } else if (marker.higherIsBad) {
+        stdLeft = 0; stdWidth = toPercent(std.max);
+        optLeft = 0; optWidth = toPercent(opt.max);
+      } else {
+        stdLeft = toPercent(std.min); stdWidth = toPercent(std.max) - stdLeft;
+        optLeft = toPercent(opt.min); optWidth = toPercent(opt.max) - optLeft;
+      }
+      const markerPos = toPercent(value);
+
+      const stdLabel = marker.genderSpecific
+        ? (gender==='male' ? `${marker.standardMale.min}〜${marker.standardMale.max}` : `${marker.standardFemale.min}〜${marker.standardFemale.max}`)
+        : (marker.higherIsBetter ? `>${std.min}` : marker.higherIsBad ? `<${std.max}` : `${std.min}〜${std.max}`);
+
+      const optLabel = marker.genderSpecific
+        ? (gender==='male' ? `${marker.optimalMale.min}〜${marker.optimalMale.max}` : `${marker.optimalFemale.min}〜${marker.optimalFemale.max}`)
+        : (marker.higherIsBetter ? `>${opt.min}` : marker.higherIsBad ? `<${opt.max}` : `${opt.min}〜${opt.max}`);
+
+      html += `
+        <div class="marker-result">
+          <div class="marker-result-header">
+            <div>
+              <div class="marker-result-name">${marker.name} <span style="font-size:10px;font-weight:400;color:var(--text-light);">${marker.nameEn}</span></div>
+              <div class="marker-result-value" style="color:${cfg.color};">${value} <span class="marker-result-unit">${marker.unit}</span></div>
+            </div>
+            <span class="status-badge ${cfg.cls}">${cfg.label}</span>
+          </div>
+          <div class="range-bar-wrap">
+            <div class="range-bar-track track-standard" style="left:${stdLeft}%;width:${stdWidth}%;"></div>
+            <div class="range-bar-track track-optimal" style="left:${optLeft}%;width:${optWidth}%;"></div>
+            <div class="range-marker" style="left:${markerPos}%;background:${cfg.color};"></div>
+          </div>
+          <div class="range-labels">
+            <span style="color:var(--blue);font-weight:600;">標準: ${stdLabel}</span>
+            <span style="color:var(--sage);font-weight:600;">最適: ${optLabel}</span>
+          </div>
+        </div>
+      `;
+    });
+  });
+
+  container.innerHTML = html;
+}
+
+// =====================================================
+// CALORIE CARD
+// =====================================================
+function buildCalorieCard(bmr, tdee, targetCals, macros, profile) {
+  const deficit = tdee - targetCals;
+  const goalLabels = { loss: `${deficit > 0 ? '-' + deficit : '+' + Math.abs(deficit)} kcal 削減`, muscle: '+300 kcal 増量', maintain: '維持カロリー' };
+  const totalMacroCals = macros.protein * 4 + macros.fat * 9 + macros.carbs * 4;
+  const proteinPct = Math.round(macros.protein * 4 / totalMacroCals * 100);
+  const fatPct = Math.round(macros.fat * 9 / totalMacroCals * 100);
+  const carbPct = 100 - proteinPct - fatPct;
+
+  document.getElementById('calorie-card').innerHTML = `
+    <div class="card-title"><div class="card-title-icon">🔥</div>カロリー・栄養素目標</div>
+    <div class="calorie-big">
+      <div class="num">${targetCals}</div>
+      <div class="unit">目標カロリー / 日（${goalLabels[profile.goal]}）</div>
+    </div>
+    <div class="mini-stats">
+      <div class="mini-stat"><div class="mini-stat-value">${bmr}</div><div class="mini-stat-label">基礎代謝</div></div>
+      <div class="mini-stat"><div class="mini-stat-value">${tdee}</div><div class="mini-stat-label">TDEE</div></div>
+      <div class="mini-stat"><div class="mini-stat-value">${(profile.weight/(profile.height/100)**2).toFixed(1)}</div><div class="mini-stat-label">BMI</div></div>
+    </div>
+    <div class="macro-row">
+      <div class="macro-name">タンパク質</div>
+      <div class="macro-bar-wrap"><div class="macro-bar bar-protein" style="width:${proteinPct}%"></div></div>
+      <div class="macro-val" style="color:var(--sage);">${macros.protein}g <span style="font-size:10px;color:var(--text-light)">${proteinPct}%</span></div>
+    </div>
+    <div class="macro-row">
+      <div class="macro-name">脂質</div>
+      <div class="macro-bar-wrap"><div class="macro-bar bar-fat" style="width:${fatPct}%"></div></div>
+      <div class="macro-val" style="color:var(--orange);">${macros.fat}g <span style="font-size:10px;color:var(--text-light)">${fatPct}%</span></div>
+    </div>
+    <div class="macro-row">
+      <div class="macro-name">炭水化物</div>
+      <div class="macro-bar-wrap"><div class="macro-bar bar-carb" style="width:${carbPct}%"></div></div>
+      <div class="macro-val" style="color:var(--blue);">${macros.carbs}g <span style="font-size:10px;color:var(--text-light)">${carbPct}%</span></div>
+    </div>
+    <div class="info-box" style="margin-top:12px;">
+      <strong>分子栄養学補足：</strong>アルブミン・BUN値が最適値より低いため、タンパク質目標を通常より高く設定しています（体重×${(macros.protein/profile.weight).toFixed(1)}g/日）。
+    </div>
+  `;
+}
+
+// =====================================================
+// DEFICIENCY CARD
+// =====================================================
+function buildDeficiencyCard(deficiencies) {
+  const levelLabels = { severe: '重度不足', moderate: '中程度不足', mild: '軽度不足' };
+  const levelClasses = { severe: 'level-severe', moderate: 'level-moderate', mild: 'level-mild' };
+
+  let html = `
+    <div class="card-title">
+      <div class="card-title-icon">⚠️</div>
+      不足栄養素レポート
+      <span style="margin-left:auto; background:var(--red-pale); color:var(--red); font-size:11px; padding:2px 10px; border-radius:12px; font-weight:700;">${deficiencies.length}項目</span>
+    </div>
+  `;
+
+  if (deficiencies.length === 0) {
+    html += '<div style="text-align:center; padding:24px; color:var(--sage); font-weight:700;">🎉 全てのマーカーが最適値範囲内です！</div>';
+  } else {
+    deficiencies.forEach(d => {
+      const { marker, value, level } = d;
+      const foodTagsHtml = marker.foods.slice(0, 3).map(f => `<span class="food-tag">${f}</span>`).join('');
+      html += `
+        <div class="deficiency-card ${level}">
+          <div class="deficiency-header">
+            <div class="deficiency-name">${marker.name}（${value} ${marker.unit}）</div>
+            <span class="deficiency-level ${levelClasses[level]}">${levelLabels[level]}</span>
+          </div>
+          <div class="deficiency-body">
+            <div>
+              <div class="deficiency-section-title">🥗 推奨食品（TOP3）</div>
+              <div class="food-tags">${foodTagsHtml}</div>
+            </div>
+            <div>
+              <div class="deficiency-section-title">💊 補充目標</div>
+              <div style="font-size:12px; color:var(--text-mid); line-height:1.5;">${marker.intakeNote}</div>
+              <span class="supplement-tag">💊 ${marker.supplement.split(' ').slice(0,2).join(' ')}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById('deficiency-card').innerHTML = html;
+}
+
+// =====================================================
+// MEAL PLAN
+// =====================================================
+function buildMealPlan(profile, macros, deficiencies) {
+  const priorityNutrients = deficiencies.slice(0, 4).map(d => d.marker.name);
+
+  const meals = [
+    {
+      type: 'breakfast', label: '🌅 朝食', time: '7:00〜8:00',
+      items: [
+        { food: '卵（全卵）', portion: '2個', nutrients: ['B12', 'ビタミンD', '亜鉛'] },
+        { food: 'ほうれん草のソテー', portion: '100g', nutrients: ['葉酸', '鉄分'] },
+        { food: 'サーモン（スモーク）', portion: '50g', nutrients: ['ビタミンD', 'B12', 'EPA/DHA'] },
+        { food: '全粒パン', portion: '1枚（60g）', nutrients: ['食物繊維', 'B群'] },
+      ],
+      addresses: ['フェリチン', 'ビタミンD', 'ビタミンB12']
+    },
+    {
+      type: 'lunch', label: '🌞 昼食', time: '12:00〜13:00',
+      items: [
+        { food: '鶏むね肉のグリル', portion: '150g', nutrients: ['タンパク質', 'B6', 'B12'] },
+        { food: '玄米ご飯', portion: '150g（炊飯後）', nutrients: ['食物繊維', 'マグネシウム'] },
+        { food: 'ブロッコリー', portion: '100g', nutrients: ['葉酸', 'ビタミンC'] },
+        { food: 'アボカド', portion: '1/2個（60g）', nutrients: ['良質な脂質', '葉酸'] },
+      ],
+      addresses: ['BUN', '葉酸', 'アルブミン']
+    },
+    {
+      type: 'dinner', label: '🌙 夕食', time: '19:00〜20:00',
+      items: [
+        { food: '牛赤身肉（ステーキ）', portion: '120g', nutrients: ['鉄', '亜鉛', 'B12'] },
+        { food: '牡蠣', portion: '50g（2〜3個）', nutrients: ['亜鉛', 'B12', '鉄'] },
+        { food: '野菜サラダ（レモンドレッシング）', portion: '150g', nutrients: ['葉酸', 'ビタミンC'] },
+        { food: '納豆・豆腐', portion: '各50g', nutrients: ['タンパク質', 'K2', 'イソフラボン'] },
+      ],
+      addresses: ['フェリチン', '血清亜鉛', 'ビタミンB12']
+    },
+    {
+      type: 'snack', label: '🍎 間食・補食', time: '15:00 / 運動後',
+      items: [
+        { food: 'ギリシャヨーグルト（無糖）', portion: '150g', nutrients: ['タンパク質', 'カルシウム'] },
+        { food: '素焼きミックスナッツ', portion: '30g', nutrients: ['亜鉛', 'マグネシウム', 'E'] },
+        { food: 'ブルーベリー', portion: '80g', nutrients: ['抗酸化物質', 'C'] },
+      ],
+      addresses: ['血清亜鉛', 'HDLコレステロール']
+    }
+  ];
+
+  const mealClassMap = { breakfast: 'meal-breakfast', lunch: 'meal-lunch', dinner: 'meal-dinner', snack: 'meal-snack' };
+
+  let html = `
+    <div class="card-title">
+      <div class="card-title-icon">🍽️</div>
+      本日の食事プラン例
+      <span style="margin-left:auto; font-size:10px; color:var(--text-light);">${macros.protein}g / ${macros.carbs}g / ${macros.fat}g</span>
+    </div>
+    <div class="meal-plan-scroll">
+  `;
+
+  meals.forEach(meal => {
+    const itemsHtml = meal.items.map(item => `
+      <div class="meal-item">
+        <span class="meal-food">${item.food}</span>
+        <span class="meal-portion">${item.portion}</span>
+      </div>
+    `).join('');
+
+    const addressChips = meal.addresses
+      .filter(a => priorityNutrients.includes(a))
+      .map(a => `<span class="nutrient-chip" style="background:var(--red-pale);color:var(--red);">▲ ${a}補充</span>`)
+      .join('');
+
+    const nutrientChips = meal.items.slice(0, 2).flatMap(i => i.nutrients.slice(0, 1))
+      .map(n => `<span class="nutrient-chip" style="background:var(--sage-pale);color:var(--sage);">${n}</span>`)
+      .join('');
+
+    html += `
+      <div class="meal-card ${mealClassMap[meal.type]}">
+        <div class="meal-header">
+          ${meal.label}
+          <span style="font-size:10px; opacity:0.75; margin-left:auto; font-weight:400;">${meal.time}</span>
+        </div>
+        <div class="meal-body">
+          ${itemsHtml}
+          <div class="meal-nutrients">${addressChips}${nutrientChips}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  html += `
+    </div>
+    <div class="info-box" style="margin-top:12px;">
+      <strong>🌿 分子栄養学アドバイス：</strong>
+      ビタミンDはK2と一緒に（K2が骨へのカルシウム誘導をサポート）。鉄はビタミンC食品と同時摂取で吸収率アップ。B12は胃酸が低い方は舌下タイプ推奨。
+    </div>
+  `;
+
+  document.getElementById('meal-plan-card').innerHTML = html;
+}
+
+// =====================================================
+// PROJECTION CHART
+// =====================================================
+function buildProjectionCard() {
+  document.getElementById('projection-card').innerHTML = `
+    <div class="card-title">
+      <div class="card-title-icon">📈</div>
+      週間改善プロジェクション（4週間）
+      <span style="margin-left:auto; font-size:10px; color:var(--text-light);">食事プランを実践した場合の予測値</span>
+    </div>
+    <div style="margin-bottom:14px;">
+      <div class="chart-container"><canvas id="projection-chart"></canvas></div>
+    </div>
+    <div id="projection-table-wrap" class="table-scroll"></div>
+    <div class="info-box">
+      <strong>⚠️ 注意事項：</strong>上記はあくまでも参考値です。実際の改善速度は個人差があります。4週間後に再検査を推奨します。サプリメントの開始前は必ず担当医にご相談ください。
+    </div>
+  `;
+}
+
+function drawProjectionChart(bloodData, deficiencies) {
+  const ctx = document.getElementById('projection-chart');
+  if (!ctx) return;
+  const topDefs = deficiencies.slice(0, 4);
+  if (topDefs.length === 0) return;
+
+  const weeks = ['現在', '1週後', '2週後', '3週後', '4週後'];
+  const colors = ['#e05252', '#e07b39', '#d4a017', '#3d7ab5'];
+
+  const normalizedDatasets = topDefs.map((d, i) => {
+    const marker = d.marker;
+    const current = d.value;
+    let targetVal;
+    if (marker.genderSpecific) targetVal = marker.optimalFemale.min;
+    else if (marker.higherIsBetter) targetVal = marker.optimal.min;
+    else if (marker.higherIsBad) targetVal = marker.optimal.max;
+    else targetVal = (marker.optimal.min + marker.optimal.max) / 2;
+
+    const gap = targetVal - current;
+    const progress = [0, 0.20, 0.42, 0.65, 0.82];
+    return {
+      label: marker.name,
+      data: progress.map(p => Math.min(100, Math.round(((current + gap * p) / targetVal) * 100))),
+      borderColor: colors[i],
+      backgroundColor: colors[i] + '15',
+      fill: false,
+      tension: 0.4,
+      pointRadius: 5,
+      pointHoverRadius: 7,
+      borderWidth: 2.5
+    };
+  });
+
+  new Chart(ctx, {
+    type: 'line',
+    data: { labels: weeks, datasets: normalizedDatasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: { font: { family: 'Noto Sans JP', size: 11 }, padding: 12, boxWidth: 10, boxHeight: 10 }
+        },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}%` } }
+      },
+      scales: {
+        x: { grid: { color: '#dce8dc40' }, ticks: { font: { family: 'Noto Sans JP', size: 10 } } },
+        y: {
+          min: 40, max: 105,
+          grid: { color: '#dce8dc40' },
+          ticks: { font: { family: 'Noto Sans JP', size: 10 }, callback: v => v + '%' }
+        }
+      },
+      animation: { duration: 1200, easing: 'easeInOutQuart' }
+    }
+  });
+
+  buildProjectionTable(topDefs);
+}
+
+function buildProjectionTable(topDefs) {
+  const wrap = document.getElementById('projection-table-wrap');
+  if (!wrap) return;
+
+  let html = `
+    <div class="section-divider">詳細予測値</div>
+    <table class="projection-table">
+      <thead>
+        <tr>
+          <th>マーカー</th><th>現在値</th><th>1週後</th><th>2週後</th><th>4週後</th><th>目標値</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  topDefs.forEach(d => {
+    const marker = d.marker;
+    const current = d.value;
+    let targetVal;
+    if (marker.genderSpecific) targetVal = marker.optimalFemale.min;
+    else if (marker.higherIsBetter) targetVal = marker.optimal.min;
+    else if (marker.higherIsBad) targetVal = marker.optimal.max;
+    else targetVal = marker.optimal.min;
+
+    const gap = targetVal - current;
+    const w1 = (current + gap * 0.20).toFixed(1);
+    const w2 = (current + gap * 0.42).toFixed(1);
+    const w4 = (current + gap * 0.82).toFixed(1);
+    const direction = gap > 0 ? '↑' : '↓';
+    const arrowColor = gap > 0 ? 'var(--sage)' : 'var(--orange)';
+
+    html += `
+      <tr>
+        <td><strong>${marker.name}</strong><br><span style="font-size:10px;color:var(--text-light)">${marker.unit}</span></td>
+        <td style="color:var(--red);font-weight:700;">${current}</td>
+        <td>${w1} <span class="trend-arrow" style="color:${arrowColor}">${direction}</span></td>
+        <td>${w2} <span class="trend-arrow" style="color:${arrowColor}">${direction}</span></td>
+        <td style="color:var(--sage);font-weight:700;">${w4} <span class="trend-arrow" style="color:${arrowColor}">${direction}</span></td>
+        <td style="color:var(--sage-light);font-weight:600;">${targetVal}+</td>
+      </tr>
+    `;
+  });
+
+  html += `</tbody></table>`;
+  wrap.innerHTML = html;
+}
+
+// =====================================================
+// NOTIFICATION PAGE
+// =====================================================
+function buildNotifList() {
+  const saved = JSON.parse(localStorage.getItem('notif-settings') || '{}');
+  const container = document.getElementById('notif-list');
+
+  let html = '';
+  NOTIF_CONFIG.forEach(cfg => {
+    const enabled = saved[cfg.id] ? saved[cfg.id].enabled : true;
+    const time = saved[cfg.id] ? saved[cfg.id].time : cfg.defaultTime;
+
+    html += `
+      <div class="notif-row">
+        <div class="notif-info">
+          <div class="notif-label">${cfg.icon} ${cfg.label}</div>
+          <div style="font-size:11px; color:var(--text-light);">${cfg.sublabel}</div>
+          ${cfg.hasTime ? `
+            <div class="notif-time-wrap${enabled ? ' visible' : ''}" id="time-wrap-${cfg.id}">
+              <label>時刻</label>
+              <input type="time" id="notif-time-${cfg.id}" value="${time || cfg.defaultTime || '08:00'}">
+            </div>
+          ` : ''}
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="notif-toggle-${cfg.id}" ${enabled ? 'checked' : ''}
+                 onchange="onNotifToggle('${cfg.id}', this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+function onNotifToggle(id, enabled) {
+  const cfg = NOTIF_CONFIG.find(c => c.id === id);
+  if (cfg && cfg.hasTime) {
+    const wrap = document.getElementById('time-wrap-' + id);
+    if (wrap) wrap.classList.toggle('visible', enabled);
+  }
+}
+
+function renderNotifPermissionState() {
+  const box = document.getElementById('permission-box');
+  const btn = document.getElementById('request-permission-btn');
+  const perm = Notification && Notification.permission;
+
+  if (perm === 'granted') {
+    box.innerHTML = `
+      <div class="permission-icon">✅</div>
+      <h3>通知が有効です</h3>
+      <div class="permission-granted">✅ 通知が有効です</div>
+    `;
+  } else if (perm === 'denied') {
+    box.innerHTML = `
+      <div class="permission-icon">🚫</div>
+      <h3>通知がブロックされています</h3>
+      <p>ブラウザの設定から通知を許可してください</p>
+    `;
+  }
+}
+
+async function requestNotificationPermission() {
+  if (!('Notification' in window)) {
+    showToast('このブラウザは通知に対応していません', 'error');
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  if (permission === 'granted') {
+    showToast('通知が有効になりました ✓', 'success');
+    renderNotifPermissionState();
+  } else {
+    showToast('通知が許可されませんでした', 'error');
+  }
+}
+
+// =====================================================
+// SCHEDULE NOTIFICATIONS
+// =====================================================
+let scheduledTimeouts = [];
+
+function scheduleNotification(title, body, delayMs) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return null;
+  const id = setTimeout(() => {
+    try {
+      new Notification(title, {
+        body,
+        icon: './icon-192.png',
+        badge: './icon-192.png',
+        vibrate: [200, 100, 200]
+      });
+    } catch (e) {
+      console.warn('Notification failed:', e);
+    }
+  }, delayMs);
+  return id;
+}
+
+function msUntilNextTime(timeStr) {
+  const [h, m] = timeStr.split(':').map(Number);
+  const now = new Date();
+  const target = new Date(now);
+  target.setHours(h, m, 0, 0);
+  if (target <= now) target.setDate(target.getDate() + 1);
+  return target - now;
+}
+
+function saveNotificationSettings() {
+  const settings = {};
+  NOTIF_CONFIG.forEach(cfg => {
+    const toggle = document.getElementById('notif-toggle-' + cfg.id);
+    const timeInput = cfg.hasTime ? document.getElementById('notif-time-' + cfg.id) : null;
+    settings[cfg.id] = {
+      enabled: toggle ? toggle.checked : false,
+      time: timeInput ? timeInput.value : null
+    };
+  });
+
+  localStorage.setItem('notif-settings', JSON.stringify(settings));
+
+  // Cancel existing timeouts
+  scheduledTimeouts.forEach(id => clearTimeout(id));
+  scheduledTimeouts = [];
+
+  if (!('Notification' in window) || Notification.permission !== 'granted') {
+    showToast('先に通知を有効にしてください', 'error');
+    return;
+  }
+
+  const scheduled = [];
+
+  NOTIF_CONFIG.forEach(cfg => {
+    const s = settings[cfg.id];
+    if (!s || !s.enabled) return;
+
+    if (cfg.id === 'water') {
+      // Every 2 hours
+      for (let i = 1; i <= 6; i++) {
+        const delayMs = i * 2 * 60 * 60 * 1000;
+        const id = scheduleNotification(cfg.title, cfg.body, delayMs);
+        if (id) scheduledTimeouts.push(id);
+      }
+      const nextTime = new Date(Date.now() + 2 * 60 * 60 * 1000);
+      scheduled.push({ time: nextTime.toTimeString().slice(0, 5), desc: cfg.label });
+    } else if (s.time) {
+      const delay = msUntilNextTime(s.time);
+      const id = scheduleNotification(cfg.title, cfg.body, delay);
+      if (id) scheduledTimeouts.push(id);
+      scheduled.push({ time: s.time, desc: `${cfg.icon} ${cfg.label}` });
+    }
+  });
+
+  // Register SW if not yet
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  showToast('通知をスケジュールしました ✓', 'success');
+  renderSchedulePreview(scheduled);
+}
+
+function renderSchedulePreview(scheduled) {
+  const el = document.getElementById('schedule-preview-content');
+  if (!scheduled.length) {
+    el.innerHTML = '<p style="color:var(--text-light); font-size:13px; text-align:center; padding:16px 0;">有効な通知がありません</p>';
+    return;
+  }
+
+  scheduled.sort((a, b) => a.time.localeCompare(b.time));
+  const preview = scheduled.slice(0, 5);
+
+  let html = '<div class="schedule-preview">';
+  html += '<div class="schedule-preview-title">次回の通知（最大5件）</div>';
+  preview.forEach(item => {
+    html += `
+      <div class="schedule-item">
+        <div class="schedule-time">${item.time}</div>
+        <div class="schedule-desc">${item.desc}</div>
+      </div>
+    `;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+// =====================================================
+// TOAST
+// =====================================================
+let toastTimer = null;
+function showToast(message, type = 'default') {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.className = 'show ' + type;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.className = '';
+  }, 3000);
+}
+
+// =====================================================
+// PLATFORM DETECTION & PWA INSTALL
+// =====================================================
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+const isAndroid = /Android/.test(navigator.userAgent);
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches
+  || window.navigator.standalone === true;
+
+// Android: native install prompt
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!isStandalone) {
+    document.getElementById('install-banner').classList.add('visible');
+    document.body.classList.add('banner-open');
+  }
+});
+
+document.getElementById('install-btn').addEventListener('click', () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => {
+    deferredInstallPrompt = null;
+    document.getElementById('install-banner').classList.remove('visible');
+    document.body.classList.remove('banner-open');
+  });
+});
+
+document.getElementById('dismiss-banner').addEventListener('click', () => {
+  document.getElementById('install-banner').classList.remove('visible');
+  document.body.classList.remove('banner-open');
+});
+
+// iOS: show manual guide (Safari only, not already installed)
+document.getElementById('ios-modal-close').addEventListener('click', () => {
+  document.getElementById('ios-install-modal').classList.remove('visible');
+});
+document.getElementById('ios-install-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget)
+    e.currentTarget.classList.remove('visible');
+});
+
+function showIOSInstallGuide() {
+  document.getElementById('ios-install-modal').classList.add('visible');
+}
+
+// Show iOS install hint automatically once (first visit, not standalone)
+if (isIOS && !isStandalone && !localStorage.getItem('ios-hint-shown')) {
+  setTimeout(() => {
+    showIOSInstallGuide();
+    localStorage.setItem('ios-hint-shown', '1');
+  }, 2500);
+}
+
+// Expose for header button
+window.showIOSInstallGuide = showIOSInstallGuide;
+
+// Header 📲 button: iOS → guide modal, Android → native prompt, others → toast
+document.getElementById('header-install-btn').addEventListener('click', () => {
+  if (isStandalone) {
+    showToast('すでにアプリとしてインストール済みです ✓', 'success');
+  } else if (isIOS) {
+    showIOSInstallGuide();
+  } else if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+  } else {
+    showToast('ブラウザのメニューから「ホーム画面に追加」を選択してください', 'default');
+  }
+});
+
+// =====================================================
+// INIT
+// =====================================================
+document.addEventListener('DOMContentLoaded', () => {
+  buildBloodForms();
+  buildNotifList();
+  renderNotifPermissionState();
+});
+</script>
+
+<!-- Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      console.log('SW registered');
+    }).catch(err => console.log('SW failed:', err));
+  });
+}
+</script>
+</body>
+</html>

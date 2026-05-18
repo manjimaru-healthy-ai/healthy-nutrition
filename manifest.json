@@ -1,0 +1,42 @@
+{
+  "name": "Healthy Nutrition",
+  "short_name": "Healthy",
+  "description": "分子栄養学パーソナル栄養管理 by Healthy Gym",
+  "start_url": "./index.html?source=pwa",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#4a7c59",
+  "theme_color": "#4a7c59",
+  "orientation": "portrait-primary",
+  "lang": "ja",
+  "scope": "./",
+  "categories": ["health", "fitness", "food"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "血液検査を入力",
+      "short_name": "血液検査",
+      "url": "./index.html?tab=blood",
+      "icons": [{ "src": "icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "結果を見る",
+      "short_name": "結果",
+      "url": "./index.html?tab=result",
+      "icons": [{ "src": "icon.svg", "sizes": "any" }]
+    }
+  ]
+}
