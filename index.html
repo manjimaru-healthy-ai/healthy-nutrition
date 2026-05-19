@@ -1644,123 +1644,228 @@
 // =====================================================
 
 const BLOOD_MARKERS = [
+  // === 血球検査 ===
   {
-    id: 'ferritin', name: 'フェリチン', nameEn: 'Ferritin', unit: 'ng/mL', group: 1,
-    standard: { min: 12, max: 150 }, optimal: { min: 80, max: 150 },
-    sampleValue: 28, genderSpecific: false,
-    nutrients: ['鉄（ヘム鉄）', 'ビタミンC', 'ビタミンB12', '葉酸'],
-    foods: ['レバー', '赤身肉', '牡蠣', 'ほうれん草'],
-    supplement: 'ヘム鉄サプリ 10〜15mg/日',
-    intakeNote: '鉄 10〜15mg/日 + ビタミンC 同時摂取'
+    id: 'rbc', name: '赤血球', unit: '×10⁴/μL', category: '血球検査',
+    stdLow: 380, stdHigh: 500, optLow: 400, optHigh: 500,
+    stdLabel: 'M:430-570 / F:380-500', optLabel: 'M:450-570 / F:400-500',
+    sampleValue: 380,
+    foods: ['レバー', '赤身肉', 'ほうれん草'],
+    intakeNote: '鉄・ビタミンB12・葉酸、食材：レバー・赤身肉・ほうれん草',
+    supplement: '鉄・B12・葉酸の複合補充'
   },
   {
-    id: 'zinc', name: '血清亜鉛', nameEn: 'Zinc', unit: 'μg/dL', group: 1,
-    standard: { min: 60, max: 130 }, optimal: { min: 100, max: 130 },
-    sampleValue: 72, genderSpecific: false,
-    nutrients: ['亜鉛', 'タンパク質'],
-    foods: ['牡蠣', '牛肉', 'カボチャの種', 'チーズ'],
-    supplement: '亜鉛 15〜30mg/日（空腹時避ける）',
-    intakeNote: '亜鉛 15〜30mg/日'
+    id: 'hgb', name: 'ヘモグロビン', unit: 'g/dL', category: '血球検査',
+    stdLow: 11.5, stdHigh: 15.5, optLow: 13.0, optHigh: 15.5,
+    stdLabel: 'M:13.5-17.5 / F:11.5-15.5', optLabel: 'M:15.0-17.5 / F:13.0-15.5',
+    sampleValue: 11.2,
+    foods: ['レバー', '赤身肉', 'ほうれん草'],
+    intakeNote: '鉄・ビタミンB12・葉酸、食材：レバー・赤身肉・ほうれん草',
+    supplement: 'ヘム鉄 10mg/日 + B12・葉酸'
   },
   {
-    id: 'vitD', name: 'ビタミンD', nameEn: '25-OH Vitamin D', unit: 'ng/mL', group: 1,
-    standard: { min: 20, max: 60 }, optimal: { min: 50, max: 80 },
-    sampleValue: 22, genderSpecific: false,
-    nutrients: ['ビタミンD3'],
-    foods: ['鮭', 'サバ', '卵黄', 'きのこ類（日光照射）'],
-    supplement: 'ビタミンD3 2000〜4000IU/日',
-    intakeNote: 'ビタミンD3 2000〜4000IU/日 + ビタミンK2'
+    id: 'wbc', name: '白血球', unit: '/μL', category: '血球検査',
+    stdLow: 3300, stdHigh: 8600, optLow: 5000, optHigh: 7000,
+    stdLabel: '3300-8600', optLabel: '5000-7000',
+    sampleValue: 4200,
+    foods: ['牡蠣', '肉類', 'パプリカ'],
+    intakeNote: '亜鉛・ビタミンC・タンパク質',
+    supplement: '亜鉛 15mg/日 + ビタミンC'
   },
   {
-    id: 'b12', name: 'ビタミンB12', nameEn: 'Vitamin B12', unit: 'pg/mL', group: 1,
-    standard: { min: 180, max: 914 }, optimal: { min: 500, max: 914 },
-    sampleValue: 250, genderSpecific: false,
-    nutrients: ['ビタミンB12'],
-    foods: ['レバー', '貝類', '卵', 'チーズ'],
-    supplement: 'メチルコバラミン 1000〜5000μg/日',
-    intakeNote: 'B12 500〜1000μg/日（舌下タイプ推奨）'
+    id: 'neutrophil', name: '好中球', unit: '%', category: '血球検査',
+    stdLow: 40, stdHigh: 74, optLow: 50, optHigh: 70,
+    stdLabel: '40-74', optLabel: '50-70',
+    sampleValue: 62,
+    foods: ['牡蠣', '緑葉野菜', '卵'],
+    intakeNote: '亜鉛・ビタミンC・タンパク質',
+    supplement: '亜鉛・ビタミンC'
   },
   {
-    id: 'folate', name: '葉酸', nameEn: 'Folate', unit: 'ng/mL', group: 1,
-    standard: { min: 3.6, max: 12.9 }, optimal: { min: 8, max: 20 },
-    sampleValue: 6.2, genderSpecific: false,
-    nutrients: ['葉酸（メチル葉酸）'],
-    foods: ['枝豆', 'アスパラ', 'ブロッコリー', 'レバー'],
-    supplement: 'メチルフォレート 400〜800μg/日',
-    intakeNote: '活性型葉酸（メチルフォレート）推奨'
+    id: 'lymphocyte', name: 'リンパ球', unit: '%', category: '血球検査',
+    stdLow: 18, stdHigh: 59, optLow: 30, optHigh: 50,
+    stdLabel: '18-59', optLabel: '30-50',
+    sampleValue: 24,
+    foods: ['牡蠣', 'パプリカ', 'ブロッコリー'],
+    intakeNote: '亜鉛・ビタミンC・タンパク質',
+    supplement: '亜鉛 15mg/日 + ビタミンC 1000mg'
   },
   {
-    id: 'hemoglobin', name: 'ヘモグロビン', nameEn: 'Hemoglobin', unit: 'g/dL', group: 2,
-    standardMale: { min: 13.5, max: 17.5 }, standardFemale: { min: 11.5, max: 15.5 },
-    optimalMale: { min: 15, max: 17.5 }, optimalFemale: { min: 13, max: 15.5 },
-    sampleValue: 12.8, genderSpecific: true,
-    nutrients: ['鉄', 'タンパク質', 'ビタミンB12', '葉酸'],
-    foods: ['赤身肉', 'レバー', '魚介類', '大豆製品'],
-    supplement: 'ヘム鉄 10mg/日',
-    intakeNote: '鉄・B12・葉酸の複合補充'
+    id: 'ferritin', name: 'フェリチン', unit: 'ng/mL', category: '血球検査',
+    stdLow: 4, stdHigh: 64, optLow: 80, optHigh: 150,
+    stdLabel: 'F:4-64 / M:20-250', optLabel: '80-150',
+    sampleValue: 18,
+    foods: ['レバー', '赤身肉', 'ほうれん草'],
+    intakeNote: '鉄・ビタミンB12・葉酸、食材：レバー・赤身肉・ほうれん草',
+    supplement: 'ヘム鉄サプリ 10〜15mg/日'
   },
   {
-    id: 'totalProtein', name: '総タンパク', nameEn: 'Total Protein', unit: 'g/dL', group: 2,
-    standard: { min: 6.5, max: 8.2 }, optimal: { min: 7.5, max: 8.2 },
-    sampleValue: 7.1, genderSpecific: false,
-    nutrients: ['タンパク質'],
+    id: 'mcv', name: 'MCV', unit: 'fL', category: '血球検査',
+    stdLow: 80, stdHigh: 100, optLow: 85, optHigh: 95,
+    stdLabel: '80-100', optLabel: '85-95',
+    sampleValue: 78,
+    foods: ['レバー', '貝類', 'ほうれん草'],
+    intakeNote: '鉄・ビタミンB12・葉酸、食材：レバー・赤身肉・ほうれん草',
+    supplement: 'B12・葉酸・鉄の複合補充'
+  },
+  // === 肝機能 ===
+  {
+    id: 'ast', name: 'AST', unit: 'U/L', category: '肝機能',
+    stdLow: 10, stdHigh: 40, optLow: 10, optHigh: 25,
+    stdLabel: '10-40', optLabel: '10-25',
+    sampleValue: 28, higherIsBad: true,
+    foods: ['ブロッコリー', '緑茶', 'アボカド'],
+    intakeNote: 'ビタミンB群・α-リポ酸・グルタチオン',
+    supplement: 'ビタミンB群 + α-リポ酸'
+  },
+  {
+    id: 'alt', name: 'ALT', unit: 'U/L', category: '肝機能',
+    stdLow: 5, stdHigh: 45, optLow: 5, optHigh: 20,
+    stdLabel: '5-45', optLabel: '5-20',
+    sampleValue: 32, higherIsBad: true,
+    foods: ['ブロッコリー', '緑茶', 'アボカド'],
+    intakeNote: 'ビタミンB群・α-リポ酸・グルタチオン',
+    supplement: 'ビタミンB群 + NAC（グルタチオン前駆体）'
+  },
+  {
+    id: 'ggt', name: 'γ-GTP', unit: 'U/L', category: '肝機能',
+    stdLow: 0, stdHigh: 48, optLow: 0, optHigh: 25,
+    stdLabel: 'M:<79 / F:<48', optLabel: '<25',
+    sampleValue: 42, higherIsBad: true,
+    foods: ['ブロッコリー', '緑茶', 'アボカド'],
+    intakeNote: 'ビタミンB群・α-リポ酸・グルタチオン',
+    supplement: 'α-リポ酸 + グルタチオン'
+  },
+  // === タンパク質代謝 ===
+  {
+    id: 'tp', name: '総蛋白', unit: 'g/dL', category: 'タンパク質代謝',
+    stdLow: 6.5, stdHigh: 8.2, optLow: 7.5, optHigh: 8.2,
+    stdLabel: '6.5-8.2', optLabel: '7.5-8.2',
+    sampleValue: 6.8,
     foods: ['鶏胸肉', '魚', '卵', '豆腐'],
-    supplement: '高品質ホエイプロテイン',
-    intakeNote: 'タンパク質 体重×1.5〜2.0g/日'
+    intakeNote: 'タンパク質増量・消化酵素サポート',
+    supplement: 'ホエイプロテイン + 消化酵素'
   },
   {
-    id: 'albumin', name: 'アルブミン', nameEn: 'Albumin', unit: 'g/dL', group: 2,
-    standard: { min: 3.8, max: 5.2 }, optimal: { min: 4.5, max: 5.2 },
-    sampleValue: 4.1, genderSpecific: false,
-    nutrients: ['タンパク質', 'ビタミンB6', '亜鉛'],
+    id: 'alb', name: 'アルブミン', unit: 'g/dL', category: 'タンパク質代謝',
+    stdLow: 3.8, stdHigh: 5.2, optLow: 4.5, optHigh: 5.2,
+    stdLabel: '3.8-5.2', optLabel: '4.5-5.2',
+    sampleValue: 4.0,
     foods: ['卵白', '鶏胸肉', '白身魚', '納豆'],
-    supplement: 'BCAA・EAA サプリメント',
-    intakeNote: '良質なタンパク質 体重×1.6〜2.0g/日'
+    intakeNote: 'タンパク質増量・消化酵素サポート',
+    supplement: 'BCAA・EAA + 消化酵素'
   },
+  // === 糖代謝 ===
   {
-    id: 'bun', name: 'BUN（尿素窒素）', nameEn: 'BUN', unit: 'mg/dL', group: 2,
-    standard: { min: 8, max: 20 }, optimal: { min: 15, max: 20 },
-    sampleValue: 12, genderSpecific: false,
-    nutrients: ['タンパク質'],
-    foods: ['肉類', '魚介類', '卵', '乳製品'],
-    supplement: 'プロテインサプリメント',
-    intakeNote: 'タンパク質摂取量を段階的に増加'
-  },
-  {
-    id: 'glucose', name: '空腹時血糖', nameEn: 'Fasting Glucose', unit: 'mg/dL', group: 3,
-    standard: { min: 70, max: 99 }, optimal: { min: 80, max: 90 },
-    sampleValue: 95, genderSpecific: false,
-    nutrients: ['クロム', 'マグネシウム', '食物繊維'],
+    id: 'glucose', name: '空腹時血糖', unit: 'mg/dL', category: '糖代謝',
+    stdLow: 70, stdHigh: 99, optLow: 80, optHigh: 90,
+    stdLabel: '70-99', optLabel: '80-90',
+    sampleValue: 95, higherIsBad: true,
     foods: ['野菜', '全粒穀物', 'ナッツ', '豆類'],
-    supplement: 'クロム 200μg/日',
-    intakeNote: '食物繊維 25g/日以上、GI値低い食事'
+    intakeNote: '食物繊維・クロム・マグネシウム',
+    supplement: 'クロム 200μg/日 + マグネシウム'
   },
   {
-    id: 'hba1c', name: 'HbA1c', nameEn: 'HbA1c', unit: '%', group: 3,
-    standard: { min: 4.6, max: 6.2 }, optimal: { min: 4.6, max: 5.5 },
-    sampleValue: 5.8, genderSpecific: false,
-    nutrients: ['クロム', 'マグネシウム', 'α-リポ酸'],
-    foods: ['シナモン入り食品', '緑葉野菜', 'ナッツ類'],
-    supplement: 'マグネシウム 300mg/日',
-    intakeNote: '低GI食、間欠的断食も考慮'
+    id: 'hba1c', name: 'HbA1c', unit: '%', category: '糖代謝',
+    stdLow: 4.6, stdHigh: 6.2, optLow: 4.6, optHigh: 5.5,
+    stdLabel: '4.6-6.2', optLabel: '4.6-5.5',
+    sampleValue: 5.8, higherIsBad: true,
+    foods: ['緑葉野菜', 'シナモン', 'ナッツ類'],
+    intakeNote: '食物繊維・クロム・マグネシウム',
+    supplement: 'マグネシウム 300mg/日 + α-リポ酸'
   },
+  // === 脂質代謝 ===
   {
-    id: 'tg', name: '中性脂肪', nameEn: 'Triglycerides', unit: 'mg/dL', group: 3,
-    standard: { min: 0, max: 150 }, optimal: { min: 0, max: 100 },
-    sampleValue: 88, genderSpecific: false, higherIsBad: true,
-    nutrients: ['オメガ3脂肪酸', 'ナイアシン'],
+    id: 'tg', name: '中性脂肪', unit: 'mg/dL', category: '脂質代謝',
+    stdLow: 0, stdHigh: 150, optLow: 0, optHigh: 100,
+    stdLabel: '<150', optLabel: '<100',
+    sampleValue: 145, higherIsBad: true,
     foods: ['青魚（サバ・イワシ）', 'チアシード', '亜麻仁'],
-    supplement: 'EPA/DHA 2〜4g/日',
-    intakeNote: '精製糖質・アルコールを制限'
+    intakeNote: 'オメガ3・ナイアシン・食物繊維',
+    supplement: 'EPA/DHA 2〜4g/日'
   },
   {
-    id: 'hdl', name: 'HDLコレステロール', nameEn: 'HDL Cholesterol', unit: 'mg/dL', group: 3,
-    standard: { min: 40, max: 999 }, optimal: { min: 60, max: 999 },
-    sampleValue: 52, genderSpecific: false, higherIsBetter: true,
-    nutrients: ['オメガ3', 'ナイアシン（B3）', '運動'],
+    id: 'hdl', name: 'HDLコレステロール', unit: 'mg/dL', category: '脂質代謝',
+    stdLow: 50, stdHigh: 999, optLow: 60, optHigh: 999,
+    stdLabel: 'M:>40 / F:>50', optLabel: '>60',
+    sampleValue: 48, higherIsBetter: true,
     foods: ['オリーブオイル', 'アボカド', 'ナッツ', '青魚'],
-    supplement: 'ナイアシン（フラッシュフリー）',
-    intakeNote: '有酸素運動 週150分 + 良質な脂質'
+    intakeNote: 'オメガ3・ナイアシン・食物繊維',
+    supplement: 'ナイアシン（フラッシュフリー）'
+  },
+  {
+    id: 'ldl', name: 'LDLコレステロール', unit: 'mg/dL', category: '脂質代謝',
+    stdLow: 0, stdHigh: 120, optLow: 0, optHigh: 100,
+    stdLabel: '<120', optLabel: '<100',
+    sampleValue: 118, higherIsBad: true,
+    foods: ['食物繊維豊富な野菜', 'ナッツ', '青魚'],
+    intakeNote: 'オメガ3・ナイアシン・食物繊維',
+    supplement: 'EPA/DHA + 食物繊維サプリ'
+  },
+  {
+    id: 'lh_ratio', name: 'L/H比', unit: '—', category: '脂質代謝',
+    stdLow: 0, stdHigh: 2.0, optLow: 0, optHigh: 1.5,
+    stdLabel: '<2.0', optLabel: '<1.5',
+    sampleValue: 2.45, higherIsBad: true,
+    foods: ['青魚', 'オリーブオイル', 'アボカド'],
+    intakeNote: 'オメガ3・ナイアシン・食物繊維',
+    supplement: 'EPA/DHA 2〜4g/日 + ナイアシン'
+  },
+  // === 甲状腺機能 ===
+  {
+    id: 'tsh', name: 'TSH', unit: 'μIU/mL', category: '甲状腺機能',
+    stdLow: 0.35, stdHigh: 4.94, optLow: 0.5, optHigh: 2.5,
+    stdLabel: '0.35-4.94', optLabel: '0.5-2.5',
+    sampleValue: 3.8, higherIsBad: true,
+    foods: ['海藻類', '魚介類', 'ナッツ'],
+    intakeNote: 'セレン・ヨード・鉄',
+    supplement: 'セレン 100〜200μg/日'
+  },
+  {
+    id: 'ft3', name: 'FT3', unit: 'pg/mL', category: '甲状腺機能',
+    stdLow: 2.3, stdHigh: 4.0, optLow: 3.0, optHigh: 4.0,
+    stdLabel: '2.3-4.0', optLabel: '3.0-4.0',
+    sampleValue: 2.5,
+    foods: ['海藻類', '魚介類', 'ナッツ'],
+    intakeNote: 'セレン・ヨード・鉄',
+    supplement: 'セレン + ヨード + 鉄'
+  },
+  {
+    id: 'ft4', name: 'FT4', unit: 'ng/dL', category: '甲状腺機能',
+    stdLow: 0.9, stdHigh: 1.7, optLow: 1.1, optHigh: 1.7,
+    stdLabel: '0.9-1.7', optLabel: '1.1-1.7',
+    sampleValue: 1.0,
+    foods: ['海藻類', '魚介類', 'ナッツ'],
+    intakeNote: 'セレン・ヨード・鉄',
+    supplement: 'セレン + ヨード'
+  },
+  // === 腎機能 ===
+  {
+    id: 'egfr', name: 'eGFR', unit: 'mL/min/1.73m²', category: '腎機能',
+    stdLow: 60, stdHigh: 999, optLow: 80, optHigh: 999,
+    stdLabel: '>60', optLabel: '>80',
+    sampleValue: 72, higherIsBetter: true,
+    foods: ['水分', '野菜', '果物'],
+    intakeNote: '水分摂取・タンパク質適正化',
+    supplement: '水分 2L/日 + 電解質'
+  },
+  {
+    id: 'bun', name: 'BUN', unit: 'mg/dL', category: '腎機能',
+    stdLow: 8, stdHigh: 20, optLow: 15, optHigh: 20,
+    stdLabel: '8-20', optLabel: '15-20',
+    sampleValue: 11,
+    foods: ['肉類', '魚介類', '卵', '乳製品'],
+    intakeNote: 'タンパク質増量',
+    supplement: 'プロテインサプリメント'
+  },
+  {
+    id: 'creatinine', name: 'クレアチニン', unit: 'mg/dL', category: '腎機能',
+    stdLow: 0.46, stdHigh: 0.79, optLow: 0.60, optHigh: 0.79,
+    stdLabel: 'M:0.65-1.07 / F:0.46-0.79', optLabel: 'M:0.80-1.07 / F:0.60-0.79',
+    sampleValue: 0.52,
+    foods: ['肉類', '魚介類', '卵'],
+    intakeNote: '水分摂取・タンパク質適正化',
+    supplement: '水分摂取 2L/日'
   }
 ];
 
@@ -1880,12 +1985,22 @@ function setToggle(groupId, btn, inputId, value) {
 // =====================================================
 // BUILD BLOOD TEST FORM (mobile: vertical layout)
 // =====================================================
+const BLOOD_CATEGORY_CONFIG = [
+  { key: '血球検査',      icon: '🩸', gridId: 'blood-grid-1' },
+  { key: '肝機能',        icon: '🫀', gridId: 'blood-grid-2' },
+  { key: 'タンパク質代謝', icon: '💪', gridId: 'blood-grid-3' },
+  { key: '糖代謝',        icon: '🍬', gridId: 'blood-grid-4' },
+  { key: '脂質代謝',      icon: '🫙', gridId: 'blood-grid-5' },
+  { key: '甲状腺機能',    icon: '🦋', gridId: 'blood-grid-6' },
+  { key: '腎機能',        icon: '🔬', gridId: 'blood-grid-7' }
+];
+
 function buildBloodForms() {
-  const grids = { 1: 'blood-grid-1', 2: 'blood-grid-2', 3: 'blood-grid-3' };
-  [1, 2, 3].forEach(g => {
-    const container = document.getElementById(grids[g]);
+  BLOOD_CATEGORY_CONFIG.forEach(cat => {
+    const container = document.getElementById(cat.gridId);
+    if (!container) return;
     container.innerHTML = '';
-    BLOOD_MARKERS.filter(m => m.group === g).forEach(marker => {
+    BLOOD_MARKERS.filter(m => m.category === cat.key).forEach(marker => {
       container.appendChild(createBloodRow(marker));
     });
   });
@@ -1895,38 +2010,27 @@ function createBloodRow(marker) {
   const row = document.createElement('div');
   row.className = 'blood-row';
 
-  let stdText, optText;
-  if (marker.genderSpecific) {
-    stdText = `男: ${marker.standardMale.min}〜${marker.standardMale.max} / 女: ${marker.standardFemale.min}〜${marker.standardFemale.max}`;
-    optText = `男: ${marker.optimalMale.min}〜${marker.optimalMale.max} / 女: ${marker.optimalFemale.min}〜${marker.optimalFemale.max}`;
-  } else if (marker.higherIsBetter) {
-    stdText = `>${marker.standard.min}`;
-    optText = `>${marker.optimal.min}`;
-  } else if (marker.higherIsBad) {
-    stdText = `<${marker.standard.max}`;
-    optText = `<${marker.optimal.max}`;
-  } else {
-    stdText = `${marker.standard.min}〜${marker.standard.max}`;
-    optText = `${marker.optimal.min}〜${marker.optimal.max}`;
-  }
+  const stdText = marker.stdLabel;
+  const optText = marker.optLabel;
+  const unitDisplay = marker.unit === '—' ? '' : marker.unit;
 
   row.innerHTML = `
     <div class="blood-row-top">
       <div>
         <div class="blood-marker-name">${marker.name}</div>
-        <div class="blood-marker-sub">${marker.nameEn}</div>
+        <div class="blood-marker-sub">${marker.unit}</div>
       </div>
       <div class="blood-input-wrap" style="min-width:120px;">
         <div class="input-unit">
           <input type="number" id="blood-${marker.id}" value="${marker.sampleValue}"
-                 step="0.1" placeholder="値を入力" style="font-weight:700; font-size:16px;">
-          <span class="unit-label">${marker.unit}</span>
+                 step="0.01" placeholder="値を入力" style="font-weight:700; font-size:16px;">
+          <span class="unit-label">${unitDisplay}</span>
         </div>
       </div>
     </div>
     <div class="blood-row-ranges">
-      <span class="range-pill standard">標準: ${stdText} ${marker.unit}</span>
-      <span class="range-pill optimal">最適: ${optText} ${marker.unit}</span>
+      <span class="range-pill standard">標準: ${stdText}</span>
+      <span class="range-pill optimal">最適: ${optText}</span>
     </div>
   `;
   return row;
